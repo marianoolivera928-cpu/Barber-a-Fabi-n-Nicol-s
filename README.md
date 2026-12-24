@@ -38,7 +38,7 @@
     button { font-family: inherit; }
 
     .container {
-      width: min(1160px, 92%);
+      width: min(1140px, 92%);
       margin: 0 auto;
     }
 
@@ -77,9 +77,30 @@
       border: 2px solid var(--accent);
       flex-shrink: 0;
     }
-    .brand-text { font-family: var(--font-display); font-size: 1.25rem; letter-spacing: 0.8px; line-height: 1; }
-    .brand-sub { font-family: var(--font-mono); font-size: 0.65rem; color: var(--muted); letter-spacing: 1.4px; text-transform: uppercase; }
-    .nav-links { display: flex; gap: 24px; font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+    .brand-text {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      letter-spacing: 0.6px;
+      line-height: 1.05;
+      white-space: nowrap;
+    }
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+    }
     .nav-links a:hover { color: var(--bone); }
 
     .btn {
@@ -107,64 +128,80 @@
     .btn-outline:hover { border-color: var(--bone); }
     .btn-sm { padding: 8px 14px; font-size: 0.72rem; }
 
+    /* HERO CENTRADO */
     .hero {
-      padding: 56px 0 48px;
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-      gap: 32px;
+      padding: 64px 0 56px;
+      display: flex;
+      flex-direction: column;
       align-items: center;
+      text-align: center;
+      gap: 32px;
     }
-    .hero > * { min-width: 0; }
     .kicker {
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
       letter-spacing: 2px;
       color: var(--accent);
-      margin-bottom: 14px;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 10px;
     }
-    .kicker::before { content: ''; width: 24px; height: 1px; background: var(--accent); flex-shrink: 0; }
     .hero h1 {
       font-family: var(--font-display);
-      font-size: clamp(2.6rem, 4.8vw, 4.2rem);
-      line-height: 0.98;
+      font-size: clamp(3.2rem, 8.5vw, 6.4rem);
+      line-height: 0.94;
       text-transform: uppercase;
-      margin-bottom: 20px;
-      overflow-wrap: anywhere;
+      max-width: 920px;
+      margin: 0 auto;
     }
     .hero h1 span { color: transparent; -webkit-text-stroke: 1.5px var(--bone); }
-    .hero p { color: var(--muted); font-size: 1rem; max-width: 520px; margin-bottom: 26px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
 
-    .hero-panel { background: var(--surface); border: 1px solid var(--border); padding: 26px; }
-    .status-bar {
+    .hero-strip {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+      text-align: left;
+      align-items: center;
+    }
+    .strip-item {
+      border-right: 1px dashed var(--border);
+      padding-right: 14px;
+    }
+    .strip-item:last-child { border-right: none; padding-right: 0; }
+    .strip-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .status-inline {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       font-family: var(--font-mono);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      padding: 6px 10px;
-      border: 1px solid var(--border);
-      margin-bottom: 18px;
+      font-size: 0.78rem;
+      font-weight: 700;
     }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
     .dot.closed { background: var(--red); }
-    .meta-list { display: grid; gap: 12px; border-top: 1px solid var(--border); padding-top: 16px; }
-    .meta-item {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.88rem;
-      border-bottom: 1px dashed var(--border);
-      padding-bottom: 10px;
-    }
-    .meta-item:last-child { border-bottom: none; padding-bottom: 0; }
-    .meta-label { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; color: var(--muted); }
 
     .marquee {
       border-top: 1px solid var(--border);
@@ -232,8 +269,12 @@
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
     .admin-item { background: var(--bg); border: 1px solid var(--border); padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 0.88rem; }
 
+    @media (max-width: 960px) {
+      .hero-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .strip-item { border-right: none; padding-right: 0; }
+    }
     @media (max-width: 860px) {
-      .hero, .reviews-grid, .info-grid, .row-2 { grid-template-columns: minmax(0, 1fr); }
+      .reviews-grid, .info-grid, .row-2, .hero-strip { grid-template-columns: minmax(0, 1fr); }
       .nav-links { display: none; }
       .ledger-row { grid-template-columns: minmax(0, 1fr); gap: 12px; }
     }
@@ -248,8 +289,8 @@
       <a href="#" class="brand">
         <span class="brand-mark">FN</span>
         <div>
-          <div class="brand-text">FABIÁN NICOLÁS</div>
-          <div class="brand-sub">Barbería · José C. Paz</div>
+          <div class="brand-text">Barbería Fabián Nicolás</div>
+          <div class="brand-sub">José C. Paz · Labardén 596</div>
         </div>
       </a>
       <nav class="nav-links">
@@ -263,27 +304,37 @@
 
   <main>
     <section class="container hero" style="border-bottom:none;">
-      <div>
-        <div class="kicker">José C. Paz · Labardén 596</div>
-        <h1>PRECISIÓN<br><span>DE BARRIO</span><br>EN CADA CORTE.</h1>
-        <p>Barbería en Labardén 596 con turno cortado entre semana y corrido los fines de semana. Reservá tu horario en segundos o escribinos por WhatsApp.</p>
-        <div class="hero-actions">
-          <button class="btn btn-primary" onclick="openBooking()">Reservar Turno Online</button>
-          <a class="btn btn-outline" href="#servicios">Ver Carta de Precios</a>
-          <a class="btn btn-outline" target="_blank" href="https://wa.me/5491158206056?text=Hola%20Barber%C3%ADa%20Fabi%C3%A1n%20Nicol%C3%A1s!%20Quisiera%20consultar%20por%20un%20turno.">WhatsApp</a>
-        </div>
+      <div class="kicker">José C. Paz · Labardén 596</div>
+      <h1>PRECISIÓN<br><span>DE BARRIO</span><br>EN CADA CORTE.</h1>
+      <p>Barbería con turno cortado entre semana y corrido los fines de semana. Reservá tu horario en segundos o escribinos por WhatsApp.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="openBooking()">Reservar Turno Online</button>
+        <a class="btn btn-outline" href="#servicios">Ver Carta de Precios</a>
+        <a class="btn btn-outline" target="_blank" href="https://wa.me/5491158206056?text=Hola%20Barber%C3%ADa%20Fabi%C3%A1n%20Nicol%C3%A1s!%20Quisiera%20consultar%20por%20un%20turno.">WhatsApp</a>
       </div>
 
-      <aside class="hero-panel" aria-label="Información del local">
-        <div id="liveStatus" class="status-bar"><span class="dot"></span> Consultando horario...</div>
-        <div class="meta-list">
-          <div class="meta-item"><span class="meta-label">Dirección</span><strong>Labardén 596</strong></div>
-          <div class="meta-item"><span class="meta-label">Localidad</span><strong>B1660HYL José C. Paz</strong></div>
-          <div class="meta-item"><span class="meta-label">Lun–Jue</span><strong>10–13 / 15–20</strong></div>
-          <div class="meta-item"><span class="meta-label">Vie–Sáb</span><strong>10:00 – 21:00</strong></div>
-          <div class="meta-item"><span class="meta-label">Instagram</span><a target="_blank" href="https://instagram.com/barbershop.fn" style="text-decoration:underline;"><strong>@barbershop.fn</strong></a></div>
+      <div class="hero-strip">
+        <div class="strip-item">
+          <div class="strip-label">Estado</div>
+          <div id="liveStatus" class="status-inline"><span class="dot"></span> Consultando...</div>
         </div>
-      </aside>
+        <div class="strip-item">
+          <div class="strip-label">Dirección</div>
+          <strong>Labardén 596</strong>
+        </div>
+        <div class="strip-item">
+          <div class="strip-label">Lun–Jue</div>
+          <strong>10–13 / 15–20</strong>
+        </div>
+        <div class="strip-item">
+          <div class="strip-label">Vie–Sáb</div>
+          <strong>10:00 – 21:00</strong>
+        </div>
+        <div class="strip-item">
+          <div class="strip-label">Instagram</div>
+          <a target="_blank" href="https://instagram.com/barbershop.fn" style="text-decoration:underline;"><strong>@barbershop.fn</strong></a>
+        </div>
+      </div>
     </section>
 
     <div class="marquee" aria-hidden="true">
@@ -366,7 +417,7 @@
           <div class="info-box">
             <h3>Labardén 596</h3>
             <p style="color:var(--muted);">B1660HYL José C. Paz, Provincia de Buenos Aires. Teléfono: 011 5820-6056.</p>
-            <div class="hero-actions">
+            <div class="hero-actions" style="justify-content:flex-start;">
               <a class="btn btn-accent btn-sm" target="_blank" href="https://maps.google.com/?q=Labarden+596,+Jos%C3%A9+C.+Paz">Abrir Maps</a>
               <a class="btn btn-outline btn-sm" target="_blank" href="https://instagram.com/barbershop.fn">@barbershop.fn</a>
             </div>
@@ -381,7 +432,7 @@
       <div id="footerSecretTrigger" title="Barbería Fabián Nicolás">
         <span class="brand-mark" style="width:32px;height:32px;font-size:0.8rem;">FN</span>
         <div>
-          <strong style="color:var(--bone);">BARBERÍA FABIÁN NICOLÁS</strong><br>
+          <strong style="color:var(--bone);">Barbería Fabián Nicolás</strong><br>
           <span>Labardén 596, José C. Paz</span>
         </div>
       </div>
@@ -437,7 +488,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'fabian_nicolas_v3';
+    const STORAGE_KEY = 'fabian_nicolas_v4';
     const DEFAULT_STATE = {
       pin: '1234', whatsapp: '5491158206056', interval: 20,
       services: [
@@ -457,7 +508,7 @@
     let toastTimer;
     function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2800); }
     function getRangesForDay(day) { if (day === 0) return []; if (day >= 1 && day <= 4) return [[10 * 60, 13 * 60], [15 * 60, 20 * 60]]; return [[10 * 60, 21 * 60]]; }
-    function updateLiveStatus() { const now = new Date(); const mins = now.getHours() * 60 + now.getMinutes(); const isOpen = getRangesForDay(now.getDay()).some(([s, e]) => mins >= s && mins < e); document.getElementById('liveStatus').innerHTML = isOpen ? '<span class="dot"></span> Abierto ahora' : '<span class="dot closed"></span> Cerrado · Lun–Jue 10–13 / 15–20 · Vie–Sáb 10–21'; }
+    function updateLiveStatus() { const now = new Date(); const mins = now.getHours() * 60 + now.getMinutes(); const isOpen = getRangesForDay(now.getDay()).some(([s, e]) => mins >= s && mins < e); document.getElementById('liveStatus').innerHTML = isOpen ? '<span class="dot"></span> Abierto ahora' : '<span class="dot closed"></span> Cerrado ahora'; }
     function renderServices() { const ledger = document.getElementById('servicesLedger'); const list = activeFilter === 'Todos' ? state.services : state.services.filter(s => s.category === activeFilter); ledger.innerHTML = list.map(s => `<div class="ledger-row"><div><div class="ledger-cat">${s.category}</div><div class="ledger-title-line"><span class="ledger-title">${s.name}</span><span class="ledger-dots"></span><span class="ledger-price">${formatARS(s.price)}</span></div><div class="ledger-desc">${s.desc || ''}</div></div><button class="btn btn-outline btn-sm" onclick="openBooking('${s.id}')">Reservar →</button></div>`).join(''); }
     document.querySelectorAll('.filters .filter-btn').forEach(btn => btn.addEventListener('click', () => { document.querySelectorAll('.filters .filter-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); activeFilter = btn.dataset.filter; renderServices(); }));
     function openModal(id) { document.getElementById(id).classList.add('open'); }
@@ -487,4 +538,3 @@
   </script>
 </body>
 </html>
-    
