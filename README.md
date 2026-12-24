@@ -312,8 +312,7 @@
         <a class="btn btn-outline" href="#servicios">Ver Carta de Precios</a>
         <a class="btn btn-outline" target="_blank" href="https://wa.me/5491158206056?text=Hola%20Barber%C3%ADa%20Fabi%C3%A1n%20Nicol%C3%A1s!%20Quisiera%20consultar%20por%20un%20turno.">WhatsApp</a>
       </div>
-
-      <div class="hero-strip">
+ div class="hero-strip">
         <div class="strip-item">
           <div class="strip-label">Estado</div>
           <div id="liveStatus" class="status-inline"><span class="dot"></span> Consultando...</div>
@@ -425,6 +424,7 @@
         </div>
       </div>
     </section>
+     
   </main>
 
   <footer>
